@@ -1,0 +1,6 @@
+{
+  "name": "AI Code Reviver",
+  "description": "Intelligent code-health engineering workspace for static analysis, security scanning, performance profiling, automated refactoring, and AI test generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
