@@ -1,17 +1,34 @@
 import React from "react";
 import { Search } from "lucide-react";
+import { CollaboratorsBadge } from "./CollaboratorsBadge";
+import { Collaborator, PresenceConnectionState } from "../hooks/useCollaborators";
+import { Project } from "../types";
 
 interface NavbarProps {
   currentView: string;
   onNavigate: (view: string) => void;
   onOpenCommandPalette: () => void;
   activeProjectName?: string;
+  collaborators: Collaborator[];
+  currentUserId: string;
+  currentUserName: string;
+  connectionState: PresenceConnectionState;
+  projects: Project[];
+  onUpdateDisplayName: (name: string) => void;
+  onFollowCollaborator: (projectId: string, filePath: string) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentView,
   onNavigate,
   onOpenCommandPalette,
+  collaborators,
+  currentUserId,
+  currentUserName,
+  connectionState,
+  projects,
+  onUpdateDisplayName,
+  onFollowCollaborator,
 }) => {
   const navLinks = [
     { id: "landing", label: "Home" },
@@ -60,8 +77,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Zone 3: Primary Action & Quick Search */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Collaborators Badge & Primary Actions */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <CollaboratorsBadge
+            variant="navbar"
+            collaborators={collaborators}
+            currentUserId={currentUserId}
+            currentUserName={currentUserName}
+            connectionState={connectionState}
+            projects={projects}
+            onUpdateDisplayName={onUpdateDisplayName}
+            onFollowCollaborator={onFollowCollaborator}
+          />
+
           <button
             type="button"
             onClick={onOpenCommandPalette}

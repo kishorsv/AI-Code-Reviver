@@ -24,6 +24,36 @@
   }
 }
 
+/* Monaco Editor Code Coverage Gutter Bars */
+.monaco-editor .coverage-gutter-covered {
+  background-color: #16A34A;
+  width: 4px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+.monaco-editor .coverage-gutter-uncovered {
+  background-color: #DC2626;
+  width: 4px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+.monaco-editor .coverage-gutter-partial {
+  background-color: #D97706;
+  width: 4px !important;
+  margin-left: 3px;
+  border-radius: 2px;
+}
+
+.monaco-editor .coverage-line-uncovered {
+  background-color: rgba(220, 38, 38, 0.055);
+}
+
+.monaco-editor .coverage-line-partial {
+  background-color: rgba(217, 119, 6, 0.05);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

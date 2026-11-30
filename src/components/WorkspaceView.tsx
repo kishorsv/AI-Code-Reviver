@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Editor from "@monaco-editor/react";
 import confetti from "canvas-confetti";
 import {
@@ -18,6 +18,9 @@ import {
   Folder,
   Send,
   Terminal,
+  Eye,
+  EyeOff,
+  SkipForward,
 } from "lucide-react";
 import {
   Project,
@@ -27,6 +30,7 @@ import {
   ChatMessage,
 } from "../types";
 import { FileJumpTarget } from "../utils/globalSearch";
+import { computeFileCoverage } from "../utils/codeCoverage";
 
 interface WorkspaceViewProps {
   project: Project;
@@ -37,6 +41,7 @@ interface WorkspaceViewProps {
   } | null;
   onUpdateProjectCode: (fileName: string, newCode: string) => void;
   onUpdateProjectAnalysis: (analysis: AnalysisResult) => void;
+  onActiveFileChange?: (filePath: string) => void;
   onNavigate: (view: string) => void;
 }
 
@@ -46,10 +51,16 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
   workspaceAction,
   onUpdateProjectCode,
   onUpdateProjectAnalysis,
+  onActiveFileChange,
 }) => {
   const editorRef = useRef<any>(null);
+  const monacoRef = useRef<any>(null);
+  const coverageDecorationsRef = useRef<any>(null);
   const pendingJumpRef = useRef<(FileJumpTarget & { nonce: number }) | null>(null);
   const lastHandledActionNonceRef = useRef<number | null>(null);
+  const [editorReady, setEditorReady] = useState(false);
+  const [showCoverageGutter, setShowCoverageGutter] = useState(true);
+  const [boostedCoverageFiles, setBoostedCoverageFiles] = useState<Record<string, number>>({});
 
   const [activeFileName, setActiveFileName] = useState(
     (jumpTarget && jumpTarget.projectId === project.id ? jumpTarget.filePath : null) ||
@@ -155,8 +166,107 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
     if (file) {
       setCodeContent(file.content);
       setSelectedLanguage(file.language || project.language || "typescript");
+      onActiveFileChange?.(file.path);
     }
   }, [activeFileName, project.files]);
+
+  // Compute live coverage report for every file in the active project
+  const fileCoverageMap = useMemo(() => {
+    const map: Record<string, ReturnType<typeof computeFileCoverage>> = {};
+    for (const file of project.files) {
+      const text = file.path === activeFileName ? codeContent : file.content;
+      const boostKey = `${project.id}:${file.path}`;
+      const extraTests = boostedCoverageFiles[boostKey] || 0;
+      map[file.path] = computeFileCoverage(file.path, text, file.language, {
+        boostedByTestRun: extraTests > 0,
+        extraCoveredTestCases: extraTests,
+      });
+    }
+    return map;
+  }, [project.id, project.files, activeFileName, codeContent, boostedCoverageFiles]);
+
+  const activeCoverage =
+    fileCoverageMap[activeFileName] ||
+    computeFileCoverage(activeFileName, codeContent, selectedLanguage);
+
+  // Sync green / red / amber coverage bars into Monaco Editor gutter
+  useEffect(() => {
+    const editor = editorRef.current;
+    const monaco = monacoRef.current;
+    if (!editor || !monaco || !editorReady) return;
+
+    if (!showCoverageGutter) {
+      if (coverageDecorationsRef.current) {
+        coverageDecorationsRef.current.clear();
+      }
+      return;
+    }
+
+    const newDecorations = activeCoverage.lines
+      .filter((line) => line.status !== "none")
+      .map((line) => {
+        const gutterClass =
+          line.status === "covered"
+            ? "coverage-gutter-covered"
+            : line.status === "uncovered"
+            ? "coverage-gutter-uncovered"
+            : "coverage-gutter-partial";
+
+        const lineTintClass =
+          line.status === "uncovered"
+            ? "coverage-line-uncovered"
+            : line.status === "partial"
+            ? "coverage-line-partial"
+            : undefined;
+
+        const overviewColor =
+          line.status === "covered"
+            ? "#16A34A"
+            : line.status === "uncovered"
+            ? "#DC2626"
+            : "#D97706";
+
+        return {
+          range: new monaco.Range(line.lineNumber, 1, line.lineNumber, 1),
+          options: {
+            isWholeLine: true,
+            linesDecorationsClassName: gutterClass,
+            className: lineTintClass,
+            hoverMessage: {
+              value: `**Test Coverage (Line ${line.lineNumber})** — ${line.reason}`,
+            },
+            overviewRuler: {
+              color: overviewColor,
+              position: monaco.editor.OverviewRulerLane.Left,
+            },
+          },
+        };
+      });
+
+    if (coverageDecorationsRef.current) {
+      coverageDecorationsRef.current.set(newDecorations);
+    } else {
+      coverageDecorationsRef.current = editor.createDecorationsCollection(newDecorations);
+    }
+  }, [activeCoverage, showCoverageGutter, editorReady]);
+
+  // Step through uncovered lines in the Monaco editor
+  const jumpToNextUncoveredLine = () => {
+    const editor = editorRef.current;
+    const uncoveredLines = activeCoverage.lines
+      .filter((l) => l.status === "uncovered" || l.status === "partial")
+      .map((l) => l.lineNumber);
+
+    if (!editor || uncoveredLines.length === 0) return;
+
+    const currentLine = editor.getPosition()?.lineNumber || 0;
+    const nextLine =
+      uncoveredLines.find((ln) => ln > currentLine) ?? uncoveredLines[0];
+
+    editor.revealLineInCenter(nextLine);
+    editor.setPosition({ lineNumber: nextLine, column: 1 });
+    editor.focus();
+  };
 
   useEffect(() => {
     if (!jumpTarget || jumpTarget.projectId !== project.id) return;
@@ -332,7 +442,12 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
     setTimeout(() => {
       setIsRunningSimulatedTests(false);
       setTestRunCompleted(true);
-    }, 1000);
+      const boostKey = `${project.id}:${activeFileName}`;
+      setBoostedCoverageFiles((prev) => ({
+        ...prev,
+        [boostKey]: (testResult?.testCases.length || 4),
+      }));
+    }, 900);
   };
 
   const handleSendMessage = async (customText?: string) => {
@@ -429,6 +544,46 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
+          {/* Code Coverage Gutter Toggle & Live Split Bar */}
+          <button
+            type="button"
+            onClick={() => setShowCoverageGutter((prev) => !prev)}
+            className={`hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors cursor-pointer whitespace-nowrap ${
+              showCoverageGutter
+                ? "bg-white border-[#DCE3EE] text-[#0F172A] hover:border-[#93C5FD]"
+                : "bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]"
+            }`}
+            title={
+              showCoverageGutter
+                ? "Hide code coverage gutter bars"
+                : "Show code coverage gutter bars"
+            }
+          >
+            {showCoverageGutter ? (
+              <Eye className="w-3.5 h-3.5 text-[#15803D]" />
+            ) : (
+              <EyeOff className="w-3.5 h-3.5 text-[#94A3B8]" />
+            )}
+            <span className="font-sans font-medium">Coverage</span>
+            <span
+              className={`font-bold tabular-nums ${
+                activeCoverage.percentage >= 80
+                  ? "text-[#15803D]"
+                  : activeCoverage.percentage >= 60
+                  ? "text-[#B45309]"
+                  : "text-[#B91C1C]"
+              }`}
+            >
+              {activeCoverage.percentage}%
+            </span>
+            <span className="w-10 h-1.5 rounded-full bg-[#FECACA] overflow-hidden inline-flex">
+              <span
+                className="h-full bg-[#16A34A]"
+                style={{ width: `${activeCoverage.percentage}%` }}
+              />
+            </span>
+          </button>
+
           {isAnalyzing ? (
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-xs font-mono">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -479,61 +634,118 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
           </div>
 
           <div className="flex-1 overflow-y-auto p-2 space-y-1 text-xs font-mono">
-            {project.files.map((file) => (
-              <button
-                key={file.path}
-                type="button"
-                onClick={() => {
-                  setActiveFileName(file.path);
-                  setCodeContent(file.content);
-                }}
-                className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
-                  activeFileName === file.path
-                    ? "bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-semibold"
-                    : "text-[#475569] hover:text-[#0F172A] hover:bg-[#EEF2F7] border border-transparent"
-                }`}
-              >
-                <div className="flex items-center gap-2 truncate">
-                  <FileCode className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">{file.name}</span>
-                </div>
-              </button>
-            ))}
+            {project.files.map((file) => {
+              const cov = fileCoverageMap[file.path];
+              const pct = cov ? cov.percentage : 100;
+              const pctColor =
+                pct >= 80
+                  ? "text-[#15803D]"
+                  : pct >= 60
+                  ? "text-[#B45309]"
+                  : "text-[#B91C1C]";
+
+              return (
+                <button
+                  key={file.path}
+                  type="button"
+                  onClick={() => {
+                    setActiveFileName(file.path);
+                    setCodeContent(file.content);
+                  }}
+                  className={`w-full px-2.5 py-2 rounded-lg text-left transition-colors cursor-pointer space-y-1.5 ${
+                    activeFileName === file.path
+                      ? "bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-semibold"
+                      : "text-[#475569] hover:text-[#0F172A] hover:bg-[#EEF2F7] border border-transparent"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 truncate min-w-0">
+                      <FileCode className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">{file.name}</span>
+                    </div>
+                    <span className={`text-[10px] font-bold tabular-nums shrink-0 ${pctColor}`}>
+                      {pct}%
+                    </span>
+                  </div>
+                  {/* Per-file green/red test coverage micro-bar */}
+                  <div
+                    className="w-full h-1 rounded-full bg-[#FECACA] overflow-hidden flex"
+                    title={`${file.name}: ${pct}% test coverage (${cov?.coveredCount ?? 0} covered, ${cov?.uncoveredCount ?? 0} uncovered)`}
+                  >
+                    <div
+                      className="h-full bg-[#16A34A] transition-all"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           {currentAnalysis && (
-            <div className="p-3 bg-white border-t border-[#E2E8F0] text-xs font-mono tabular-nums">
-              <div className="text-[11px] font-sans text-[#64748B]">Code Health</div>
-              <div className="flex items-baseline justify-between mt-0.5">
-                <span className="text-lg font-bold text-[#0F172A]">
-                  {currentAnalysis.healthScore.overallScore} / 100
-                </span>
-                <span className="text-[11px] font-sans font-semibold text-[#15803D]">
-                  {currentAnalysis.healthScore.rating}
-                </span>
+            <div className="p-3 bg-white border-t border-[#E2E8F0] text-xs font-mono tabular-nums space-y-2">
+              <div>
+                <div className="text-[11px] font-sans text-[#64748B]">Code Health</div>
+                <div className="flex items-baseline justify-between mt-0.5">
+                  <span className="text-base font-bold text-[#0F172A]">
+                    {currentAnalysis.healthScore.overallScore} / 100
+                  </span>
+                  <span className="text-[11px] font-sans font-semibold text-[#15803D]">
+                    {currentAnalysis.healthScore.rating}
+                  </span>
+                </div>
+              </div>
+              <div className="pt-2 border-t border-[#EEF2F7]">
+                <div className="flex items-center justify-between text-[11px] font-sans text-[#64748B] mb-1">
+                  <span>File Coverage</span>
+                  <span className="font-mono font-semibold text-[#0F172A]">
+                    {activeCoverage.percentage}%
+                  </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-[#FECACA] overflow-hidden">
+                  <div
+                    className="h-full bg-[#16A34A] transition-all"
+                    style={{ width: `${activeCoverage.percentage}%` }}
+                  />
+                </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Pane 2: Monaco Editor (Light Theme) */}
+        {/* Pane 2: Monaco Editor (Light Theme with Coverage Gutter Bars) */}
         <div className="flex-1 flex flex-col bg-white overflow-hidden border-r border-[#E2E8F0]">
           <div className="h-9 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center px-2 gap-1 overflow-x-auto shrink-0">
-            {project.files.map((file) => (
-              <button
-                key={file.path}
-                type="button"
-                onClick={() => setActiveFileName(file.path)}
-                className={`flex items-center gap-2 px-3 py-1.5 text-xs font-mono border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
-                  activeFileName === file.path
-                    ? "bg-white border-[#1D4ED8] text-[#0F172A] font-semibold"
-                    : "border-transparent text-[#64748B] hover:text-[#0F172A]"
-                }`}
-              >
-                <FileCode className="w-3 h-3 text-[#1D4ED8]" />
-                <span>{file.name}</span>
-              </button>
-            ))}
+            {project.files.map((file) => {
+              const cov = fileCoverageMap[file.path];
+              const pct = cov ? cov.percentage : 100;
+              return (
+                <button
+                  key={file.path}
+                  type="button"
+                  onClick={() => setActiveFileName(file.path)}
+                  className={`flex items-center gap-2 px-3 py-1.5 text-xs font-mono border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
+                    activeFileName === file.path
+                      ? "bg-white border-[#1D4ED8] text-[#0F172A] font-semibold"
+                      : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+                  }`}
+                >
+                  <FileCode className="w-3 h-3 text-[#1D4ED8]" />
+                  <span>{file.name}</span>
+                  <span
+                    className={`text-[10px] tabular-nums ${
+                      pct >= 80
+                        ? "text-[#15803D]"
+                        : pct >= 60
+                        ? "text-[#B45309]"
+                        : "text-[#B91C1C]"
+                    }`}
+                  >
+                    {pct}%
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="flex-1 relative overflow-hidden">
@@ -544,8 +756,10 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
               }
               theme="vs"
               value={codeContent}
-              onMount={(editor) => {
+              onMount={(editor, monaco) => {
                 editorRef.current = editor;
+                monacoRef.current = monaco;
+                setEditorReady(true);
                 if (pendingJumpRef.current) {
                   focusEditorLine(pendingJumpRef.current);
                   pendingJumpRef.current = null;
@@ -564,28 +778,60 @@ export const WorkspaceView: React.FC<WorkspaceViewProps> = ({
                 smoothScrolling: true,
                 padding: { top: 12, bottom: 12 },
                 lineNumbers: "on",
+                glyphMargin: false,
+                lineDecorationsWidth: 12,
                 renderLineHighlight: "all",
                 wordWrap: "on",
               }}
             />
           </div>
 
-          <div className="h-7 bg-[#F8FAFC] border-t border-[#E2E8F0] px-4 flex items-center justify-between text-[11px] font-mono text-[#64748B] shrink-0 tabular-nums">
-            <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1 text-[#334155]">
+          <div className="h-8 bg-[#F8FAFC] border-t border-[#E2E8F0] px-4 flex items-center justify-between gap-3 text-[11px] font-mono text-[#64748B] shrink-0 tabular-nums">
+            <div className="flex items-center gap-3 overflow-x-auto">
+              <span className="flex items-center gap-1 text-[#334155] whitespace-nowrap">
                 <Terminal className="w-3 h-3 text-[#1D4ED8]" />
-                {currentFile?.name} ({codeContent.split("\n").length} lines)
+                {currentFile?.name} ({codeContent.split("\n").length}L)
               </span>
+              <span className="text-[#CBD5E1]">·</span>
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
+                <span className="inline-block w-2 h-2 rounded-xs bg-[#16A34A]" />
+                <span className="text-[#15803D] font-semibold">
+                  {activeCoverage.coveredCount} covered
+                </span>
+              </span>
+              <span className="flex items-center gap-1.5 whitespace-nowrap">
+                <span className="inline-block w-2 h-2 rounded-xs bg-[#DC2626]" />
+                <span className="text-[#B91C1C] font-semibold">
+                  {activeCoverage.uncoveredCount} uncovered
+                </span>
+              </span>
+              {activeCoverage.partialCount > 0 && (
+                <span className="hidden sm:flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="inline-block w-2 h-2 rounded-xs bg-[#D97706]" />
+                  <span className="text-[#B45309] font-semibold">
+                    {activeCoverage.partialCount} partial
+                  </span>
+                </span>
+              )}
+              {activeCoverage.uncoveredCount + activeCoverage.partialCount > 0 && (
+                <button
+                  type="button"
+                  onClick={jumpToNextUncoveredLine}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white hover:bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] text-[10px] font-semibold cursor-pointer whitespace-nowrap transition-colors"
+                  title="Jump to next uncovered line in editor"
+                >
+                  <SkipForward className="w-3 h-3" />
+                  Next Uncovered
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
               {currentAnalysis && (
-                <span className="flex items-center gap-1 text-[#B91C1C] font-medium">
+                <span className="hidden sm:inline-flex items-center gap-1 text-[#B91C1C] font-medium">
                   <AlertTriangle className="w-3 h-3" />
                   {currentAnalysis.metrics.critical} Critical
                 </span>
               )}
-            </div>
-            <div className="flex items-center gap-2">
-              <span>UTF-8</span>
-              <span>·</span>
               <span className="text-[#15803D]">Saved</span>
             </div>
           </div>

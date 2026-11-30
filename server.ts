@@ -1,5 +1,7 @@
 import express from "express";
+import http from "http";
 import path from "path";
+import { WebSocketServer, WebSocket } from "ws";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
@@ -8,6 +10,61 @@ dotenv.config();
 
 const app = express();
 const PORT = 3000;
+
+interface CollaboratorPresence {
+  id: string;
+  name: string;
+  initials: string;
+  color: string;
+  projectId: string;
+  activeFile: string;
+  view: string;
+  joinedAt: string;
+  lastActiveAt: string;
+}
+
+const AVATAR_COLORS = [
+  "#1D4ED8",
+  "#047857",
+  "#B45309",
+  "#7C3AED",
+  "#0F766E",
+  "#BE123C",
+];
+
+function computeInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "EN";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function pickColorForUser(userId: string): string {
+  const hash = Array.from(userId).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
+}
+
+const activeCollaborators = new Map<WebSocket, CollaboratorPresence>();
+
+function getUniqueCollaboratorsList(): CollaboratorPresence[] {
+  const byId = new Map<string, CollaboratorPresence>();
+  for (const session of activeCollaborators.values()) {
+    byId.set(session.id, session);
+  }
+  return Array.from(byId.values());
+}
+
+function broadcastPresence(wss: WebSocketServer) {
+  const payload = JSON.stringify({
+    type: "presence:state",
+    collaborators: getUniqueCollaboratorsList(),
+  });
+  for (const client of wss.clients) {
+    if (client.readyState === WebSocket.OPEN) {
+      client.send(payload);
+    }
+  }
+}
 
 app.use(express.json({ limit: "15mb" }));
 
@@ -836,6 +893,16 @@ Return JSON:
 });
 
 // ----------------------------------------------------
+// REAL-TIME COLLABORATORS PRESENCE ENDPOINT
+// ----------------------------------------------------
+app.get("/api/v1/presence", (_req, res) => {
+  res.json({
+    success: true,
+    collaborators: getUniqueCollaboratorsList(),
+  });
+});
+
+// ----------------------------------------------------
 // VITE MIDDLEWARE & SERVER STARTUP
 // ----------------------------------------------------
 async function startServer() {
@@ -853,7 +920,74 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  const httpServer = http.createServer(app);
+  const wss = new WebSocketServer({ server: httpServer, path: "/ws/presence" });
+
+  wss.on("connection", (ws) => {
+    ws.on("message", (raw) => {
+      try {
+        const msg = JSON.parse(raw.toString());
+        const now = new Date().toISOString();
+
+        if (msg.type === "presence:join" || msg.type === "presence:update") {
+          const existing = activeCollaborators.get(ws);
+          const userId =
+            typeof msg.userId === "string" && msg.userId.trim()
+              ? msg.userId.trim().slice(0, 64)
+              : existing?.id || `usr_${Date.now()}`;
+          const name =
+            typeof msg.name === "string" && msg.name.trim()
+              ? msg.name.trim().slice(0, 48)
+              : existing?.name || "Engineer";
+
+          const nextSession: CollaboratorPresence = {
+            id: userId,
+            name,
+            initials: computeInitials(name),
+            color: existing?.color || pickColorForUser(userId),
+            projectId:
+              typeof msg.projectId === "string"
+                ? msg.projectId
+                : existing?.projectId || "payment-service-demo",
+            activeFile:
+              typeof msg.activeFile === "string"
+                ? msg.activeFile
+                : existing?.activeFile || "src/payment.ts",
+            view:
+              typeof msg.view === "string"
+                ? msg.view
+                : existing?.view || "landing",
+            joinedAt: existing?.joinedAt || now,
+            lastActiveAt: now,
+          };
+
+          activeCollaborators.set(ws, nextSession);
+          broadcastPresence(wss);
+        } else if (msg.type === "presence:ping") {
+          const existing = activeCollaborators.get(ws);
+          if (existing) {
+            existing.lastActiveAt = now;
+          }
+        }
+      } catch {
+        // Ignore invalid JSON frames
+      }
+    });
+
+    ws.on("close", () => {
+      if (activeCollaborators.delete(ws)) {
+        broadcastPresence(wss);
+      }
+    });
+
+    ws.on("error", () => {
+      if (activeCollaborators.delete(ws)) {
+        broadcastPresence(wss);
+      }
+    });
+  });
+
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`AI Code Reviver server listening on port ${PORT}`);
   });
 }

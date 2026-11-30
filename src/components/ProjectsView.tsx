@@ -8,17 +8,27 @@ import {
   Upload,
 } from "lucide-react";
 import { Project } from "../types";
+import { Collaborator } from "../hooks/useCollaborators";
+import { CollaboratorsBadge } from "./CollaboratorsBadge";
 
 interface ProjectsViewProps {
   projects: Project[];
+  collaborators: Collaborator[];
+  currentUserId: string;
+  getProjectCollaborators: (projectId: string) => Collaborator[];
   onOpenProject: (projectId: string) => void;
+  onFollowCollaborator: (projectId: string, filePath: string) => void;
   onCreateProject: (project: Partial<Project>) => void;
   onDeleteProject: (projectId: string) => void;
 }
 
 export const ProjectsView: React.FC<ProjectsViewProps> = ({
   projects,
+  collaborators,
+  currentUserId,
+  getProjectCollaborators,
   onOpenProject,
+  onFollowCollaborator,
   onCreateProject,
   onDeleteProject,
 }) => {
@@ -86,14 +96,15 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
         <div>
-          <p className="text-xs font-medium text-[#1D4ED8] mb-1">
-            Repositories · {projects.length} total
+          <p className="text-xs font-medium text-[#1D4ED8] mb-1 tabular-nums">
+            Repositories · {projects.length} total · {collaborators.length} active{" "}
+            {collaborators.length === 1 ? "collaborator" : "collaborators"}
           </p>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
             Projects & Codebases
           </h1>
           <p className="text-sm text-[#475569] mt-1">
-            Manage source repositories, inspect multi-file audits, or import local code files.
+            Manage source repositories, inspect live team presence, or import local code files.
           </p>
         </div>
 
@@ -198,6 +209,17 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                       {project.securityScore}%
                     </div>
                   </div>
+                </div>
+                {/* Collaborators Presence Row */}
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <span className="text-xs text-[#64748B]">Shared Session</span>
+                  <CollaboratorsBadge
+                    variant="project"
+                    collaborators={getProjectCollaborators(project.id)}
+                    currentUserId={currentUserId}
+                    projectName={project.name}
+                    onFollowCollaborator={onFollowCollaborator}
+                  />
                 </div>
               </div>
 

@@ -11,6 +11,7 @@ import { ApiPlatformView } from "./components/ApiPlatformView";
 import { SettingsView } from "./components/SettingsView";
 import { SAMPLE_PROJECTS } from "./data/sampleProjects";
 import { Project, AnalysisResult } from "./types";
+import { useCollaborators } from "./hooks/useCollaborators";
 
 export default function App() {
   // Navigation View State — starts on the redesigned Front Page
@@ -46,6 +47,20 @@ export default function App() {
 
   const activeProject = projects.find((p) => p.id === activeProjectId) || projects[0];
 
+  // Real-time WebSocket Collaborators Presence
+  const {
+    collaborators,
+    currentUserId,
+    currentUserName,
+    connectionState,
+    updateDisplayName,
+    getProjectCollaborators,
+  } = useCollaborators({
+    projectId: activeProject?.id || activeProjectId,
+    activeFile: activeProject?.activeFile || activeProject?.files[0]?.path || "src/payment.ts",
+    currentView,
+  });
+
   // Open Project & Navigate to Workspace
   const handleOpenProject = (projectId: string) => {
     setActiveProjectId(projectId);
@@ -53,7 +68,7 @@ export default function App() {
     setCurrentView("workspace");
   };
 
-  // Open specific File & optional Line/Column from Global Search
+  // Open specific File & optional Line/Column from Global Search or Collaborator Follow
   const handleOpenFile = (target: FileJumpTarget) => {
     setProjects((prevProjects) =>
       prevProjects.map((p) =>
@@ -63,6 +78,15 @@ export default function App() {
     setActiveProjectId(target.projectId);
     setEditorJumpTarget({ ...target, nonce: Date.now() });
     setCurrentView("workspace");
+  };
+
+  // Sync active file in project state (updates live collaborator presence)
+  const handleActiveFileChange = (filePath: string) => {
+    setProjects((prevProjects) =>
+      prevProjects.map((p) =>
+        p.id === activeProjectId ? { ...p, activeFile: filePath } : p
+      )
+    );
   };
 
   // Trigger Workspace Action from CommandPalette
@@ -146,6 +170,15 @@ export default function App() {
         onNavigate={(view) => setCurrentView(view)}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         activeProjectName={activeProject?.name}
+        collaborators={collaborators}
+        currentUserId={currentUserId}
+        currentUserName={currentUserName}
+        connectionState={connectionState}
+        projects={projects}
+        onUpdateDisplayName={updateDisplayName}
+        onFollowCollaborator={(projectId, filePath) =>
+          handleOpenFile({ projectId, filePath })
+        }
       />
 
       {/* Command Palette Modal */}
@@ -193,6 +226,7 @@ export default function App() {
             workspaceAction={workspaceAction}
             onUpdateProjectCode={handleUpdateProjectCode}
             onUpdateProjectAnalysis={handleUpdateProjectAnalysis}
+            onActiveFileChange={handleActiveFileChange}
             onNavigate={(view) => setCurrentView(view)}
           />
         )}
@@ -200,7 +234,13 @@ export default function App() {
         {currentView === "projects" && (
           <ProjectsView
             projects={projects}
+            collaborators={collaborators}
+            currentUserId={currentUserId}
+            getProjectCollaborators={getProjectCollaborators}
             onOpenProject={handleOpenProject}
+            onFollowCollaborator={(projectId, filePath) =>
+              handleOpenFile({ projectId, filePath })
+            }
             onCreateProject={handleCreateProject}
             onDeleteProject={handleDeleteProject}
           />
