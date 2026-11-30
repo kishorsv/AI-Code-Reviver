@@ -94,16 +94,16 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#242C35]">
         <div>
-          <p className="text-xs font-medium text-[#1D4ED8] mb-1 tabular-nums">
+          <p className="text-xs font-medium text-[#34D399] mb-1 tabular-nums">
             Repositories · {projects.length} total · {collaborators.length} active{" "}
             {collaborators.length === 1 ? "collaborator" : "collaborators"}
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F3F6F9] tracking-tight">
             Projects & Codebases
           </h1>
-          <p className="text-sm text-[#475569] mt-1">
+          <p className="text-sm text-[#B4C0CC] mt-1">
             Manage source repositories, inspect live team presence, or import local code files.
           </p>
         </div>
@@ -111,7 +111,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
         <button
           type="button"
           onClick={() => setIsNewProjectModalOpen(true)}
-          className="px-4 py-2.5 rounded-lg font-semibold text-xs bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto whitespace-nowrap"
+          className="px-4 py-2.5 rounded-lg font-semibold text-xs bg-[#10B981] hover:bg-[#34D399] text-[#04150E] transition-colors inline-flex items-center gap-2 cursor-pointer self-start sm:self-auto whitespace-nowrap"
         >
           <Plus className="w-4 h-4" />
           New Project
@@ -119,24 +119,24 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       </div>
 
       {/* Search Bar */}
-      <div className="flex items-center gap-3 bg-white px-3.5 py-2.5 rounded-xl border border-[#DCE3EE] focus-within:border-[#1D4ED8] transition-colors">
-        <Search className="w-4 h-4 text-[#64748B] shrink-0" />
+      <div className="flex items-center gap-3 bg-[#13171C] px-3.5 py-2.5 rounded-xl border border-[#242C35] focus-within:border-[#10B981] transition-colors">
+        <Search className="w-4 h-4 text-[#7D8B99] shrink-0" />
         <input
           type="text"
           placeholder="Filter projects by name, language, or keyword..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="w-full bg-transparent border-none outline-none text-sm text-[#0F172A] placeholder-[#94A3B8]"
+          className="w-full bg-transparent border-none outline-none text-sm text-[#F3F6F9] placeholder-[#7D8B99]"
         />
       </div>
 
       {/* Projects Grid */}
       {filteredProjects.length === 0 ? (
-        <div className="p-12 text-center bg-white rounded-2xl border border-[#E2E8F0]">
-          <p className="text-sm font-semibold text-[#0F172A]">
+        <div className="p-12 text-center bg-[#13171C] rounded-2xl border border-[#242C35]">
+          <p className="text-sm font-semibold text-[#F3F6F9]">
             No projects match "{searchQuery}"
           </p>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-[#7D8B99] mt-1">
             Clear your search filter or create a new project repository.
           </p>
         </div>
@@ -145,19 +145,19 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="p-6 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#93C5FD] transition-colors flex flex-col justify-between group"
+              className="p-6 rounded-2xl bg-[#13171C] border border-[#242C35] hover:border-[#10B981]/50 transition-colors flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center text-[#1D4ED8] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#10B981]/12 border border-[#10B981]/25 flex items-center justify-center text-[#34D399] shrink-0">
                       <FolderGit2 className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="font-display font-bold text-base text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors truncate">
+                      <h2 className="font-display font-bold text-base text-[#F3F6F9] group-hover:text-[#34D399] transition-colors truncate">
                         {project.name}
                       </h2>
-                      <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                      <div className="flex items-center gap-1.5 text-xs text-[#7D8B99]">
                         <span className="capitalize">{project.language}</span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">
@@ -171,48 +171,49 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   <span
                     className={`text-xs font-medium capitalize shrink-0 ${
                       project.status === "revived"
-                        ? "text-[#15803D]"
+                        ? "text-[#4ADE80]"
                         : project.status === "at_risk"
-                        ? "text-[#B91C1C]"
-                        : "text-[#64748B]"
+                        ? "text-[#F87171]"
+                        : "text-[#7D8B99]"
                     }`}
                   >
                     {project.status.replace("_", " ")}
                   </span>
                 </div>
 
-                <p className="text-sm text-[#475569] leading-relaxed mb-6 line-clamp-2">
+                <p className="text-sm text-[#B4C0CC] leading-relaxed mb-6 line-clamp-2">
                   {project.description}
                 </p>
 
                 {/* Metrics row without nested card clutter */}
-                <div className="grid grid-cols-2 gap-4 py-3.5 border-y border-[#EEF2F7] mb-5 font-mono tabular-nums">
+                <div className="grid grid-cols-2 gap-4 py-3.5 border-y border-[#1E252D] mb-5 font-mono tabular-nums">
                   <div>
-                    <div className="text-[11px] font-sans text-[#64748B]">
+                    <div className="text-[11px] font-sans text-[#7D8B99]">
                       Health Score
                     </div>
-                    <div className="text-lg font-bold text-[#0F172A] mt-0.5">
+                    <div className="text-lg font-bold text-[#F3F6F9] mt-0.5">
                       {project.healthScore} / 100
                     </div>
                   </div>
                   <div>
-                    <div className="text-[11px] font-sans text-[#64748B]">
+                    <div className="text-[11px] font-sans text-[#7D8B99]">
                       Security Posture
                     </div>
                     <div
                       className={`text-lg font-bold mt-0.5 ${
                         project.securityScore >= 85
-                          ? "text-[#15803D]"
-                          : "text-[#B91C1C]"
+                          ? "text-[#4ADE80]"
+                          : "text-[#F87171]"
                       }`}
                     >
                       {project.securityScore}%
                     </div>
                   </div>
                 </div>
+
                 {/* Collaborators Presence Row */}
                 <div className="flex items-center justify-between gap-2 mb-5">
-                  <span className="text-xs text-[#64748B]">Shared Session</span>
+                  <span className="text-xs text-[#7D8B99]">Shared Session</span>
                   <CollaboratorsBadge
                     variant="project"
                     collaborators={getProjectCollaborators(project.id)}
@@ -227,7 +228,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenProject(project.id)}
-                  className="px-4 py-2 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#10B981]/12 hover:bg-[#10B981]/22 text-[#34D399] border border-[#10B981]/25 text-xs font-semibold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5" />
                   Open Workspace
@@ -236,7 +237,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onDeleteProject(project.id)}
-                  className="p-2 rounded-lg text-[#94A3B8] hover:text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-[#7D8B99] hover:text-[#F87171] hover:bg-[#EF4444]/10 transition-colors cursor-pointer"
                   title="Delete Project"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -250,26 +251,26 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
       {/* New Project Modal */}
       {isNewProjectModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
           onClick={() => setIsNewProjectModalOpen(false)}
         >
           <div
-            className="w-full max-w-xl bg-white border border-[#DCE3EE] rounded-2xl shadow-2xl overflow-hidden text-[#0F172A]"
+            className="w-full max-w-xl bg-[#13171C] border border-[#313B47] rounded-2xl shadow-2xl overflow-hidden text-[#F3F6F9]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 border-b border-[#E2E8F0] flex items-center justify-between">
+            <div className="p-6 border-b border-[#242C35] flex items-center justify-between">
               <div>
-                <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                <h3 className="font-display text-lg font-bold text-[#F3F6F9]">
                   Create New Code Project
                 </h3>
-                <p className="text-xs text-[#64748B] mt-0.5">
+                <p className="text-xs text-[#7D8B99] mt-0.5">
                   Paste source code, upload a local file, or start a fresh module.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsNewProjectModalOpen(false)}
-                className="text-[#64748B] hover:text-[#0F172A] text-sm cursor-pointer p-1"
+                className="text-[#7D8B99] hover:text-[#F3F6F9] text-sm cursor-pointer p-1"
               >
                 ✕
               </button>
@@ -277,7 +278,7 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
 
             <form onSubmit={handleCreate} className="p-6 space-y-4 text-xs">
               <div>
-                <label className="block text-[#334155] font-semibold mb-1.5">
+                <label className="block text-[#B4C0CC] font-semibold mb-1.5">
                   Project Name
                 </label>
                 <input
@@ -286,12 +287,12 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   placeholder="e.g. order-service-v2"
                   value={newProjectName}
                   onChange={(e) => setNewProjectName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white outline-none text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] text-[#F3F6F9] placeholder-[#64748B] focus:border-[#10B981] outline-none text-xs"
                 />
               </div>
 
               <div>
-                <label className="block text-[#334155] font-semibold mb-1.5">
+                <label className="block text-[#B4C0CC] font-semibold mb-1.5">
                   Description (Optional)
                 </label>
                 <input
@@ -299,19 +300,19 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                   placeholder="e.g. Core microservice for order processing"
                   value={newProjectDesc}
                   onChange={(e) => setNewProjectDesc(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] text-[#0F172A] placeholder-[#94A3B8] focus:border-[#1D4ED8] focus:bg-white outline-none text-xs"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] text-[#F3F6F9] placeholder-[#64748B] focus:border-[#10B981] outline-none text-xs"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[#334155] font-semibold mb-1.5">
+                  <label className="block text-[#B4C0CC] font-semibold mb-1.5">
                     Language
                   </label>
                   <select
                     value={newProjectLang}
                     onChange={(e) => setNewProjectLang(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] text-[#0F172A] focus:border-[#1D4ED8] outline-none text-xs"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] text-[#F3F6F9] focus:border-[#10B981] outline-none text-xs"
                   >
                     <option value="typescript">TypeScript</option>
                     <option value="javascript">JavaScript</option>
@@ -324,10 +325,10 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[#334155] font-semibold mb-1.5">
+                  <label className="block text-[#B4C0CC] font-semibold mb-1.5">
                     Upload Existing File
                   </label>
-                  <label className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] hover:bg-[#DBEAFE] text-[#1D4ED8] cursor-pointer font-semibold">
+                  <label className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#10B981]/12 border border-[#10B981]/30 hover:bg-[#10B981]/20 text-[#34D399] cursor-pointer font-semibold">
                     <Upload className="w-3.5 h-3.5" />
                     <span>Choose File</span>
                     <input type="file" onChange={handleFileUpload} className="hidden" />
@@ -336,28 +337,28 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-[#334155] font-semibold mb-1.5">
+                <label className="block text-[#B4C0CC] font-semibold mb-1.5">
                   Initial Source Code
                 </label>
                 <textarea
                   rows={6}
                   value={newProjectCode}
                   onChange={(e) => setNewProjectCode(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] text-[#0F172A] font-mono text-xs focus:border-[#1D4ED8] focus:bg-white outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] text-[#F3F6F9] font-mono text-xs focus:border-[#10B981] outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#EEF2F7]">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#242C35]">
                 <button
                   type="button"
                   onClick={() => setIsNewProjectModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-[#F1F5F9] text-[#475569] text-xs font-semibold hover:bg-[#E2E8F0] cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#1A2026] text-[#B4C0CC] text-xs font-semibold hover:bg-[#242C35] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#04150E] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Create & Open Workspace
                 </button>

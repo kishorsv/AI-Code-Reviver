@@ -39,13 +39,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
+    <header className="sticky top-0 z-40 w-full bg-[#0B0E11]/92 backdrop-blur-md border-b border-[#242C35]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
           type="button"
           onClick={() => onNavigate("landing")}
-          className="font-display text-lg font-bold tracking-tight text-[#0F172A] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] rounded"
+          className="font-display text-lg font-bold tracking-tight text-[#F3F6F9] hover:text-[#34D399] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981] rounded"
         >
           AI Code Reviver
         </button>
@@ -62,15 +62,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.id}
                 type="button"
                 onClick={() => onNavigate(link.id)}
-                className={`relative py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1D4ED8] rounded ${
+                className={`relative py-2 text-sm font-medium tracking-[0.01em] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981] rounded ${
                   isActive
-                    ? "text-[#1D4ED8] font-semibold"
-                    : "text-[#475569] hover:text-[#0F172A]"
+                    ? "text-[#34D399] font-semibold"
+                    : "text-[#B4C0CC] hover:text-[#F3F6F9]"
                 }`}
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-[#1D4ED8]" />
+                  <span className="absolute inset-x-0 -bottom-[17px] h-[2px] bg-[#10B981]" />
                 )}
               </button>
             );
@@ -93,12 +93,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-2 bg-[#F6F8FB] hover:bg-[#EEF2F7] border border-[#DCE3EE] rounded-lg text-[#475569] hover:text-[#0F172A] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+            className="flex items-center gap-2 px-3 py-2 bg-[#13171C] hover:bg-[#1A2026] border border-[#242C35] rounded-lg text-[#B4C0CC] hover:text-[#F3F6F9] text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             title="Global Search & Command Palette (Ctrl/Cmd + K)"
           >
-            <Search className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <Search className="w-3.5 h-3.5 text-[#34D399]" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden sm:inline px-1.5 py-0.5 text-[10px] font-mono bg-white text-[#64748B] border border-[#DCE3EE] rounded">
+            <kbd className="hidden sm:inline px-1.5 py-0.5 text-[10px] font-mono bg-[#0B0E11] text-[#7D8B99] border border-[#242C35] rounded">
               ⌘K
             </kbd>
           </button>
@@ -107,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate("workspace")}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+              className="px-4 py-2 rounded-lg text-xs font-semibold bg-[#10B981] hover:bg-[#34D399] text-[#04150E] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             >
               Open Workspace
             </button>
@@ -118,7 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Compact mobile navigation row */}
       <nav
         aria-label="Mobile navigation"
-        className="flex md:hidden items-center gap-4 overflow-x-auto px-4 py-2 border-t border-[#EEF2F7] bg-white"
+        className="flex md:hidden items-center gap-4 overflow-x-auto px-4 py-2 border-t border-[#1E252D] bg-[#0B0E11]"
       >
         {navLinks.map((link) => {
           const isActive = currentView === link.id;
@@ -129,8 +129,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onNavigate(link.id)}
               className={`text-xs font-medium whitespace-nowrap shrink-0 py-1 cursor-pointer ${
                 isActive
-                  ? "text-[#1D4ED8] font-semibold"
-                  : "text-[#475569]"
+                  ? "text-[#34D399] font-semibold"
+                  : "text-[#B4C0CC]"
               }`}
             >
               {link.label}

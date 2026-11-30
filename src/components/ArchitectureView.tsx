@@ -100,14 +100,14 @@ export const ArchitectureView: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
-      <div className="pb-6 border-b border-[#E2E8F0]">
-        <p className="text-xs font-medium text-[#1D4ED8] mb-1">
+      <div className="pb-6 border-b border-[#242C35]">
+        <p className="text-xs font-medium text-[#34D399] mb-1">
           Dependency Analysis · 6 service nodes
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F3F6F9] tracking-tight">
           Project Architecture Topology Map
         </h1>
-        <p className="text-sm text-[#475569] mt-1">
+        <p className="text-sm text-[#B4C0CC] mt-1">
           Select any node to inspect service latency, technology stack, and detected architectural risk vectors.
         </p>
       </div>
@@ -115,26 +115,26 @@ export const ArchitectureView: React.FC = () => {
       {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Interactive Canvas */}
-        <div className="lg:col-span-8 p-8 rounded-2xl bg-white border border-[#E2E8F0] flex flex-col items-center justify-center space-y-6">
+        <div className="lg:col-span-8 p-8 rounded-2xl bg-[#13171C] border border-[#242C35] flex flex-col items-center justify-center space-y-6">
           {/* Layer 1 */}
           <button
             type="button"
             onClick={() => setSelectedNode("frontend")}
             className={`w-72 p-4 rounded-xl border transition-colors cursor-pointer text-center ${
               selectedNode === "frontend"
-                ? "bg-[#EFF6FF] border-[#1D4ED8]"
-                : "bg-[#F8FAFC] border-[#DCE3EE] hover:border-[#94A3B8]"
+                ? "bg-[#10B981]/12 border-[#10B981]"
+                : "bg-[#1A2026] border-[#242C35] hover:border-[#313B47]"
             }`}
           >
-            <div className="flex items-center justify-center gap-2 font-display font-bold text-[#0F172A] text-sm">
-              <Globe className="w-4 h-4 text-[#1D4ED8]" /> Client Frontend SDK
+            <div className="flex items-center justify-center gap-2 font-display font-bold text-[#F3F6F9] text-sm">
+              <Globe className="w-4 h-4 text-[#34D399]" /> Client Frontend SDK
             </div>
-            <div className="text-xs font-mono text-[#64748B] mt-1">
+            <div className="text-xs font-mono text-[#7D8B99] mt-1">
               React 19 · TypeScript
             </div>
           </button>
 
-          <ArrowDown className="w-4 h-4 text-[#94A3B8]" />
+          <ArrowDown className="w-4 h-4 text-[#4B5866]" />
 
           {/* Layer 2 */}
           <button
@@ -142,19 +142,19 @@ export const ArchitectureView: React.FC = () => {
             onClick={() => setSelectedNode("api-gateway")}
             className={`w-80 p-4 rounded-xl border transition-colors cursor-pointer text-center ${
               selectedNode === "api-gateway"
-                ? "bg-[#EFF6FF] border-[#1D4ED8]"
-                : "bg-[#F8FAFC] border-[#DCE3EE] hover:border-[#94A3B8]"
+                ? "bg-[#10B981]/12 border-[#10B981]"
+                : "bg-[#1A2026] border-[#242C35] hover:border-[#313B47]"
             }`}
           >
-            <div className="flex items-center justify-center gap-2 font-display font-bold text-[#0F172A] text-sm">
-              <Server className="w-4 h-4 text-[#1D4ED8]" /> API Gateway & Rate Limiter
+            <div className="flex items-center justify-center gap-2 font-display font-bold text-[#F3F6F9] text-sm">
+              <Server className="w-4 h-4 text-[#34D399]" /> API Gateway & Rate Limiter
             </div>
-            <div className="text-xs font-mono text-[#64748B] mt-1">
+            <div className="text-xs font-mono text-[#7D8B99] mt-1">
               Ingress Router · TLS
             </div>
           </button>
 
-          <div className="flex items-center gap-24 text-[#94A3B8]">
+          <div className="flex items-center gap-24 text-[#4B5866]">
             <ArrowDown className="w-4 h-4" />
             <ArrowDown className="w-4 h-4" />
           </div>
@@ -166,17 +166,17 @@ export const ArchitectureView: React.FC = () => {
               onClick={() => setSelectedNode("auth-service")}
               className={`p-4 rounded-xl border transition-colors cursor-pointer text-center ${
                 selectedNode === "auth-service"
-                  ? "bg-[#FFFBEB] border-[#D97706]"
-                  : "bg-[#FFFDF5] border-[#FDE68A] hover:border-[#D97706]"
+                  ? "bg-[#F59E0B]/15 border-[#F59E0B]"
+                  : "bg-[#F59E0B]/[0.06] border-[#F59E0B]/30 hover:border-[#F59E0B]"
               }`}
             >
-              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#0F172A] text-sm">
-                <Lock className="w-4 h-4 text-[#B45309]" /> Auth Gateway
+              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#F3F6F9] text-sm">
+                <Lock className="w-4 h-4 text-[#FBBF24]" /> Auth Gateway
               </div>
-              <div className="text-xs font-mono text-[#B45309] mt-1">
+              <div className="text-xs font-mono text-[#FBBF24] mt-1">
                 Python · JWT Auth
               </div>
-              <div className="text-[11px] font-mono text-[#64748B] mt-1 tabular-nums">
+              <div className="text-[11px] font-mono text-[#B4C0CC] mt-1 tabular-nums">
                 Health: 74% · At Risk
               </div>
             </button>
@@ -186,23 +186,23 @@ export const ArchitectureView: React.FC = () => {
               onClick={() => setSelectedNode("payment-service")}
               className={`p-4 rounded-xl border transition-colors cursor-pointer text-center ${
                 selectedNode === "payment-service"
-                  ? "bg-[#FEF2F2] border-[#DC2626]"
-                  : "bg-[#FFFBFB] border-[#FECACA] hover:border-[#DC2626]"
+                  ? "bg-[#EF4444]/15 border-[#EF4444]"
+                  : "bg-[#EF4444]/[0.06] border-[#EF4444]/30 hover:border-[#EF4444]"
               }`}
             >
-              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#0F172A] text-sm">
-                <Cpu className="w-4 h-4 text-[#B91C1C]" /> Payment Core Engine
+              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#F3F6F9] text-sm">
+                <Cpu className="w-4 h-4 text-[#F87171]" /> Payment Core Engine
               </div>
-              <div className="text-xs font-mono text-[#B91C1C] mt-1">
+              <div className="text-xs font-mono text-[#F87171] mt-1">
                 TypeScript · Express
               </div>
-              <div className="text-[11px] font-mono text-[#B91C1C] mt-1 font-semibold tabular-nums">
+              <div className="text-[11px] font-mono text-[#F87171] mt-1 font-semibold tabular-nums">
                 3 Critical Findings
               </div>
             </button>
           </div>
 
-          <ArrowDown className="w-4 h-4 text-[#94A3B8]" />
+          <ArrowDown className="w-4 h-4 text-[#4B5866]" />
 
           {/* Layer 4 */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-xl">
@@ -211,14 +211,14 @@ export const ArchitectureView: React.FC = () => {
               onClick={() => setSelectedNode("database")}
               className={`p-4 rounded-xl border transition-colors cursor-pointer text-center ${
                 selectedNode === "database"
-                  ? "bg-[#EFF6FF] border-[#1D4ED8]"
-                  : "bg-[#F8FAFC] border-[#DCE3EE] hover:border-[#94A3B8]"
+                  ? "bg-[#10B981]/12 border-[#10B981]"
+                  : "bg-[#1A2026] border-[#242C35] hover:border-[#313B47]"
               }`}
             >
-              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#0F172A] text-sm">
-                <Database className="w-4 h-4 text-[#1D4ED8]" /> PostgreSQL Database
+              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#F3F6F9] text-sm">
+                <Database className="w-4 h-4 text-[#34D399]" /> PostgreSQL Database
               </div>
-              <div className="text-xs font-mono text-[#64748B] mt-1">
+              <div className="text-xs font-mono text-[#7D8B99] mt-1">
                 Port 5432 · Scaled
               </div>
             </button>
@@ -228,14 +228,14 @@ export const ArchitectureView: React.FC = () => {
               onClick={() => setSelectedNode("stripe-api")}
               className={`p-4 rounded-xl border transition-colors cursor-pointer text-center ${
                 selectedNode === "stripe-api"
-                  ? "bg-[#EFF6FF] border-[#1D4ED8]"
-                  : "bg-[#F8FAFC] border-[#DCE3EE] hover:border-[#94A3B8]"
+                  ? "bg-[#10B981]/12 border-[#10B981]"
+                  : "bg-[#1A2026] border-[#242C35] hover:border-[#313B47]"
               }`}
             >
-              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#0F172A] text-sm">
-                <Zap className="w-4 h-4 text-[#1D4ED8]" /> Stripe API Webhooks
+              <div className="flex items-center justify-center gap-2 font-display font-bold text-[#F3F6F9] text-sm">
+                <Zap className="w-4 h-4 text-[#34D399]" /> Stripe API Webhooks
               </div>
-              <div className="text-xs font-mono text-[#64748B] mt-1">
+              <div className="text-xs font-mono text-[#7D8B99] mt-1">
                 External Payment Rails
               </div>
             </button>
@@ -243,68 +243,68 @@ export const ArchitectureView: React.FC = () => {
         </div>
 
         {/* Node Inspector */}
-        <div className="lg:col-span-4 p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-6">
-          <div className="flex items-start justify-between pb-4 border-b border-[#EEF2F7]">
+        <div className="lg:col-span-4 p-6 rounded-2xl bg-[#13171C] border border-[#242C35] space-y-6">
+          <div className="flex items-start justify-between pb-4 border-b border-[#1E252D]">
             <div>
-              <span className="text-xs font-medium text-[#1D4ED8]">
+              <span className="text-xs font-medium text-[#34D399]">
                 {current.type}
               </span>
-              <h2 className="font-display text-lg font-bold text-[#0F172A] mt-0.5">
+              <h2 className="font-display text-lg font-bold text-[#F3F6F9] mt-0.5">
                 {current.title}
               </h2>
             </div>
             <span
               className={`text-xs font-semibold capitalize ${
                 current.status === "healthy"
-                  ? "text-[#15803D]"
+                  ? "text-[#4ADE80]"
                   : current.status === "at_risk"
-                  ? "text-[#B45309]"
-                  : "text-[#B91C1C]"
+                  ? "text-[#FBBF24]"
+                  : "text-[#F87171]"
               }`}
             >
               {current.status.replace("_", " ")}
             </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 py-3 border-b border-[#EEF2F7] font-mono tabular-nums">
+          <div className="grid grid-cols-2 gap-4 py-3 border-b border-[#1E252D] font-mono tabular-nums">
             <div>
-              <div className="text-[11px] font-sans text-[#64748B]">
+              <div className="text-[11px] font-sans text-[#7D8B99]">
                 Health Score
               </div>
-              <div className="text-lg font-bold text-[#0F172A]">
+              <div className="text-lg font-bold text-[#F3F6F9]">
                 {current.health} / 100
               </div>
             </div>
             <div>
-              <div className="text-[11px] font-sans text-[#64748B]">
+              <div className="text-[11px] font-sans text-[#7D8B99]">
                 Avg Latency
               </div>
-              <div className="text-lg font-bold text-[#0F172A]">
+              <div className="text-lg font-bold text-[#F3F6F9]">
                 {current.latency}
               </div>
             </div>
           </div>
 
           <div>
-            <div className="text-xs font-semibold text-[#0F172A] mb-1">
+            <div className="text-xs font-semibold text-[#F3F6F9] mb-1">
               Architecture Role
             </div>
-            <p className="text-sm text-[#475569] leading-relaxed">
+            <p className="text-sm text-[#B4C0CC] leading-relaxed">
               {current.description}
             </p>
           </div>
 
           <div>
-            <div className="text-xs font-semibold text-[#0F172A] mb-2">
+            <div className="text-xs font-semibold text-[#F3F6F9] mb-2">
               Detected Risk Vectors
             </div>
             <div className="space-y-2 text-xs">
               {current.risks.map((risk: string, idx: number) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] flex items-start gap-2"
+                  className="p-3 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/25 text-[#FCA5A5] flex items-start gap-2"
                 >
-                  <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626] shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-[#F87171] shrink-0 mt-0.5" />
                   <span>{risk}</span>
                 </div>
               ))}
@@ -312,10 +312,10 @@ export const ArchitectureView: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-xs font-semibold text-[#0F172A] mb-1">
+            <div className="text-xs font-semibold text-[#F3F6F9] mb-1">
               Technology Stack
             </div>
-            <div className="text-xs font-mono text-[#475569] p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+            <div className="text-xs font-mono text-[#B4C0CC] p-3 rounded-lg bg-[#1A2026] border border-[#242C35]">
               {current.tech}
             </div>
           </div>

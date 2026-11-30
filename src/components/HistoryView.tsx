@@ -66,41 +66,41 @@ export const HistoryView: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="pb-6 border-b border-[#E2E8F0]">
-        <p className="text-xs font-medium text-[#1D4ED8] mb-1">
+      <div className="pb-6 border-b border-[#242C35]">
+        <p className="text-xs font-medium text-[#34D399] mb-1">
           Audit Trail · {historyItems.length} snapshots
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F3F6F9] tracking-tight">
           Analysis History & Version Comparison
         </h1>
-        <p className="text-sm text-[#475569] mt-1">
+        <p className="text-sm text-[#B4C0CC] mt-1">
           Track code-health evolution and compare side-by-side delta metrics across revisions.
         </p>
       </div>
 
       {/* Comparison Mode */}
-      <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-6">
+      <div className="p-6 rounded-2xl bg-[#13171C] border border-[#242C35] space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <GitCompare className="w-5 h-5 text-[#1D4ED8]" />
-            <h2 className="font-display text-base font-bold text-[#0F172A]">
+            <GitCompare className="w-5 h-5 text-[#34D399]" />
+            <h2 className="font-display text-base font-bold text-[#F3F6F9]">
               Delta Comparison Mode
             </h2>
           </div>
-          <span className="text-xs font-mono text-[#64748B]">
+          <span className="text-xs font-mono text-[#7D8B99]">
             Baseline A → Target B
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="text-[#475569] font-medium block mb-1.5">
+            <label className="text-[#B4C0CC] font-medium block mb-1.5">
               Baseline (Analysis A)
             </label>
             <select
               value={selectedAnalysisA}
               onChange={(e) => setSelectedAnalysisA(e.target.value)}
-              className="w-full p-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] text-[#0F172A] font-mono outline-none focus:border-[#1D4ED8]"
+              className="w-full p-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] text-[#F3F6F9] font-mono outline-none focus:border-[#10B981]"
             >
               {historyItems.map((h) => (
                 <option key={h.id} value={h.id}>
@@ -111,13 +111,13 @@ export const HistoryView: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-[#475569] font-medium block mb-1.5">
+            <label className="text-[#B4C0CC] font-medium block mb-1.5">
               Comparison (Analysis B)
             </label>
             <select
               value={selectedAnalysisB}
               onChange={(e) => setSelectedAnalysisB(e.target.value)}
-              className="w-full p-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] text-[#0F172A] font-mono outline-none focus:border-[#1D4ED8]"
+              className="w-full p-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] text-[#F3F6F9] font-mono outline-none focus:border-[#10B981]"
             >
               {historyItems.map((h) => (
                 <option key={h.id} value={h.id}>
@@ -128,14 +128,14 @@ export const HistoryView: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-4 border-t border-[#EEF2F7] font-mono tabular-nums">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-4 border-t border-[#1E252D] font-mono tabular-nums">
           <div>
-            <div className="text-xs font-sans text-[#64748B]">Code Health</div>
-            <div className="text-xl font-bold text-[#0F172A] mt-1 flex items-center gap-2">
+            <div className="text-xs font-sans text-[#7D8B99]">Code Health</div>
+            <div className="text-xl font-bold text-[#F3F6F9] mt-1 flex items-center gap-2">
               {itemA.healthScore} → {itemB.healthScore}
               <span
                 className={`text-xs font-semibold ${
-                  healthDelta >= 0 ? "text-[#15803D]" : "text-[#B91C1C]"
+                  healthDelta >= 0 ? "text-[#4ADE80]" : "text-[#F87171]"
                 }`}
               >
                 ({healthDelta >= 0 ? `+${healthDelta}` : healthDelta})
@@ -144,12 +144,12 @@ export const HistoryView: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-xs font-sans text-[#64748B]">Security Posture</div>
-            <div className="text-xl font-bold text-[#0F172A] mt-1 flex items-center gap-2">
+            <div className="text-xs font-sans text-[#7D8B99]">Security Posture</div>
+            <div className="text-xl font-bold text-[#F3F6F9] mt-1 flex items-center gap-2">
               {itemA.securityScore}% → {itemB.securityScore}%
               <span
                 className={`text-xs font-semibold ${
-                  secDelta >= 0 ? "text-[#15803D]" : "text-[#B91C1C]"
+                  secDelta >= 0 ? "text-[#4ADE80]" : "text-[#F87171]"
                 }`}
               >
                 ({secDelta >= 0 ? `+${secDelta}%` : `${secDelta}%`})
@@ -158,12 +158,12 @@ export const HistoryView: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-xs font-sans text-[#64748B]">Total Findings</div>
-            <div className="text-xl font-bold text-[#0F172A] mt-1 flex items-center gap-2">
+            <div className="text-xs font-sans text-[#7D8B99]">Total Findings</div>
+            <div className="text-xl font-bold text-[#F3F6F9] mt-1 flex items-center gap-2">
               {itemA.issuesCount} → {itemB.issuesCount}
               <span
                 className={`text-xs font-semibold ${
-                  issuesDelta <= 0 ? "text-[#15803D]" : "text-[#B91C1C]"
+                  issuesDelta <= 0 ? "text-[#4ADE80]" : "text-[#F87171]"
                 }`}
               >
                 ({issuesDelta <= 0 ? `${issuesDelta}` : `+${issuesDelta}`})
@@ -172,13 +172,13 @@ export const HistoryView: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-xs font-sans text-[#64748B]">Critical Findings</div>
-            <div className="text-xl font-bold text-[#0F172A] mt-1 flex items-center gap-2">
-              <span className="text-[#B91C1C]">{itemA.criticals}</span> →{" "}
-              <span className="text-[#15803D]">{itemB.criticals}</span>
+            <div className="text-xs font-sans text-[#7D8B99]">Critical Findings</div>
+            <div className="text-xl font-bold text-[#F3F6F9] mt-1 flex items-center gap-2">
+              <span className="text-[#F87171]">{itemA.criticals}</span> →{" "}
+              <span className="text-[#4ADE80]">{itemB.criticals}</span>
               <span
                 className={`text-xs font-semibold ${
-                  critDelta <= 0 ? "text-[#15803D]" : "text-[#B91C1C]"
+                  critDelta <= 0 ? "text-[#4ADE80]" : "text-[#F87171]"
                 }`}
               >
                 ({critDelta <= 0 ? `${critDelta}` : `+${critDelta}`})
@@ -189,15 +189,15 @@ export const HistoryView: React.FC = () => {
       </div>
 
       {/* History Table */}
-      <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-4">
-        <h2 className="font-display text-base font-bold text-[#0F172A]">
+      <div className="p-6 rounded-2xl bg-[#13171C] border border-[#242C35] space-y-4">
+        <h2 className="font-display text-base font-bold text-[#F3F6F9]">
           Historical Audits
         </h2>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2E8F0] text-[#64748B] font-medium">
+              <tr className="border-b border-[#242C35] text-[#7D8B99] font-medium">
                 <th className="pb-3">Timestamp</th>
                 <th className="pb-3">Project & File</th>
                 <th className="pb-3 text-right">Health</th>
@@ -206,31 +206,31 @@ export const HistoryView: React.FC = () => {
                 <th className="pb-3 text-right">Audit Label</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EEF2F7]">
+            <tbody className="divide-y divide-[#1E252D]">
               {historyItems.map((item) => (
-                <tr key={item.id} className="hover:bg-[#F8FAFC] transition-colors">
-                  <td className="py-3.5 text-[#64748B] font-mono tabular-nums">
+                <tr key={item.id} className="hover:bg-[#1A2026] transition-colors">
+                  <td className="py-3.5 text-[#7D8B99] font-mono tabular-nums">
                     {item.timestamp}
                   </td>
                   <td className="py-3.5">
-                    <div className="font-semibold text-[#0F172A]">{item.project}</div>
-                    <div className="text-[11px] font-mono text-[#64748B]">{item.file}</div>
+                    <div className="font-semibold text-[#F3F6F9]">{item.project}</div>
+                    <div className="text-[11px] font-mono text-[#7D8B99]">{item.file}</div>
                   </td>
-                  <td className="py-3.5 text-right font-mono font-semibold text-[#1D4ED8] tabular-nums">
+                  <td className="py-3.5 text-right font-mono font-semibold text-[#34D399] tabular-nums">
                     {item.healthScore} / 100
                   </td>
-                  <td className="py-3.5 text-right font-mono font-semibold text-[#0F172A] tabular-nums">
+                  <td className="py-3.5 text-right font-mono font-semibold text-[#F3F6F9] tabular-nums">
                     {item.securityScore}%
                   </td>
                   <td className="py-3.5 text-right font-mono tabular-nums">
-                    <span className="text-[#334155]">{item.issuesCount} total</span>
+                    <span className="text-[#B4C0CC]">{item.issuesCount} total</span>
                     {item.criticals > 0 && (
-                      <span className="ml-2 text-[#B91C1C] font-semibold">
+                      <span className="ml-2 text-[#F87171] font-semibold">
                         ({item.criticals} critical)
                       </span>
                     )}
                   </td>
-                  <td className="py-3.5 text-right text-[#475569]">{item.label}</td>
+                  <td className="py-3.5 text-right text-[#B4C0CC]">{item.label}</td>
                 </tr>
               ))}
             </tbody>

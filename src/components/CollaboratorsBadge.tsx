@@ -83,7 +83,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
             e.stopPropagation();
             setIsOpen((prev) => !prev);
           }}
-          className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#EFF6FF] border border-[#DCE3EE] hover:border-[#93C5FD] text-xs transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#1A2026] hover:bg-[#202730] border border-[#242C35] hover:border-[#10B981]/50 text-xs transition-colors cursor-pointer whitespace-nowrap"
           title={
             count > 0
               ? `${count} active ${count === 1 ? "collaborator" : "collaborators"} in ${projectName || "this project"}`
@@ -96,21 +96,21 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                 <span
                   key={user.id}
                   style={{ backgroundColor: user.color }}
-                  className="w-5 h-5 rounded-full text-[9px] font-mono font-bold text-white flex items-center justify-center ring-2 ring-white"
+                  className="w-5 h-5 rounded-full text-[9px] font-mono font-bold text-white flex items-center justify-center ring-2 ring-[#13171C]"
                 >
                   {user.initials}
                 </span>
               ))}
               {overflowCount > 0 && (
-                <span className="w-5 h-5 rounded-full bg-[#E2E8F0] text-[#334155] text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-white tabular-nums">
+                <span className="w-5 h-5 rounded-full bg-[#242C35] text-[#F3F6F9] text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-[#13171C] tabular-nums">
                   +{overflowCount}
                 </span>
               )}
             </div>
           ) : (
-            <Users className="w-3.5 h-3.5 text-[#94A3B8]" />
+            <Users className="w-3.5 h-3.5 text-[#7D8B99]" />
           )}
-          <span className="font-medium text-[#334155] tabular-nums">
+          <span className="font-medium text-[#B4C0CC] tabular-nums">
             Collaborators · {count}
           </span>
         </button>
@@ -118,19 +118,19 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
         {isOpen && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute right-0 mt-2 w-72 bg-white border border-[#DCE3EE] rounded-xl shadow-xl p-3 z-40"
+            className="absolute right-0 mt-2 w-72 bg-[#13171C] border border-[#313B47] rounded-xl shadow-2xl p-3 z-40"
           >
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#EEF2F7]">
-              <span className="text-xs font-semibold text-[#0F172A]">
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#242C35]">
+              <span className="text-xs font-semibold text-[#F3F6F9]">
                 Active in {projectName || "Project"}
               </span>
-              <span className="text-[11px] font-mono text-[#1D4ED8] tabular-nums">
+              <span className="text-[11px] font-mono text-[#34D399] tabular-nums">
                 {count} online
               </span>
             </div>
 
             {count === 0 ? (
-              <p className="text-xs text-[#64748B] py-3 text-center">
+              <p className="text-xs text-[#7D8B99] py-3 text-center">
                 No teammates currently inside this project. Open it to join.
               </p>
             ) : (
@@ -140,7 +140,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                   return (
                     <div
                       key={user.id}
-                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#F8FAFC] border border-[#EEF2F7]"
+                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-[#1A2026] border border-[#242C35]"
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
@@ -150,13 +150,13 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                           {user.initials}
                         </span>
                         <div className="min-w-0">
-                          <div className="text-xs font-semibold text-[#0F172A] truncate">
+                          <div className="text-xs font-semibold text-[#F3F6F9] truncate">
                             {user.name}{" "}
                             {isSelf && (
-                              <span className="text-[#64748B] font-normal">(You)</span>
+                              <span className="text-[#7D8B99] font-normal">(You)</span>
                             )}
                           </div>
-                          <div className="text-[10px] font-mono text-[#64748B] truncate">
+                          <div className="text-[10px] font-mono text-[#7D8B99] truncate">
                             {user.activeFile}
                           </div>
                         </div>
@@ -168,7 +168,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                             onFollowCollaborator(user.projectId, user.activeFile);
                             setIsOpen(false);
                           }}
-                          className="p-1 rounded hover:bg-[#EFF6FF] text-[#1D4ED8] cursor-pointer shrink-0"
+                          className="p-1 rounded hover:bg-[#10B981]/15 text-[#34D399] cursor-pointer shrink-0"
                           title={`Jump to ${user.activeFile}`}
                         >
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#F6F8FB] hover:bg-[#EEF2F7] border border-[#DCE3EE] text-xs font-medium text-[#0F172A] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]"
+        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#13171C] hover:bg-[#1A2026] border border-[#242C35] text-xs font-medium text-[#F3F6F9] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
         title="Active collaborators in shared workspace"
       >
         <div className="flex items-center -space-x-1.5">
@@ -200,39 +200,39 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
               <span
                 key={user.id}
                 style={{ backgroundColor: user.color }}
-                className="w-5 h-5 rounded-full text-[9px] font-mono font-bold text-white flex items-center justify-center ring-2 ring-white"
+                className="w-5 h-5 rounded-full text-[9px] font-mono font-bold text-white flex items-center justify-center ring-2 ring-[#0B0E11]"
               >
                 {user.initials}
               </span>
             ))
           ) : (
-            <Users className="w-3.5 h-3.5 text-[#1D4ED8]" />
+            <Users className="w-3.5 h-3.5 text-[#34D399]" />
           )}
           {overflowCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-[#E2E8F0] text-[#334155] text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-white tabular-nums">
+            <span className="w-5 h-5 rounded-full bg-[#242C35] text-[#F3F6F9] text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-[#0B0E11] tabular-nums">
               +{overflowCount}
             </span>
           )}
         </div>
-        <span className="hidden lg:inline text-[#334155]">Collaborators</span>
-        <span className="font-mono font-semibold text-[#1D4ED8] tabular-nums">
+        <span className="hidden lg:inline text-[#B4C0CC]">Collaborators</span>
+        <span className="font-mono font-semibold text-[#34D399] tabular-nums">
           {count}
         </span>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 bg-white border border-[#DCE3EE] rounded-xl shadow-2xl overflow-hidden z-50">
-          <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center justify-between">
+        <div className="absolute right-0 mt-2 w-80 bg-[#13171C] border border-[#313B47] rounded-xl shadow-2xl overflow-hidden z-50">
+          <div className="px-4 py-3 bg-[#1A2026] border-b border-[#242C35] flex items-center justify-between">
             <div>
-              <div className="text-xs font-bold text-[#0F172A]">
+              <div className="text-xs font-bold text-[#F3F6F9]">
                 Shared Workspace Collaborators
               </div>
-              <div className="text-[11px] text-[#64748B] flex items-center gap-1.5 mt-0.5">
+              <div className="text-[11px] text-[#7D8B99] flex items-center gap-1.5 mt-0.5">
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
                     connectionState === "connected"
-                      ? "bg-[#16A34A]"
-                      : "bg-[#D97706]"
+                      ? "bg-[#22C55E]"
+                      : "bg-[#F59E0B]"
                   }`}
                 />
                 <span>
@@ -246,7 +246,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
 
           <div className="p-3 space-y-2 max-h-64 overflow-y-auto">
             {collaborators.length === 0 ? (
-              <div className="py-6 text-center text-xs text-[#64748B]">
+              <div className="py-6 text-center text-xs text-[#7D8B99]">
                 Connecting to shared session...
               </div>
             ) : (
@@ -255,7 +255,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                 return (
                   <div
                     key={user.id}
-                    className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#EEF2F7] flex items-center justify-between gap-2"
+                    className="p-2.5 rounded-lg bg-[#1A2026] border border-[#242C35] flex items-center justify-between gap-2"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
@@ -265,15 +265,15 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                         {user.initials}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-xs font-semibold text-[#0F172A] truncate flex items-center gap-1">
+                        <div className="text-xs font-semibold text-[#F3F6F9] truncate flex items-center gap-1">
                           <span className="truncate">{user.name}</span>
                           {isSelf && (
-                            <span className="text-[11px] font-normal text-[#64748B]">
+                            <span className="text-[11px] font-normal text-[#7D8B99]">
                               (You)
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] font-mono text-[#64748B] truncate">
+                        <div className="text-[11px] font-mono text-[#7D8B99] truncate">
                           {resolveProjectName(user.projectId)} · {user.activeFile}
                         </div>
                       </div>
@@ -283,7 +283,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsEditingName((prev) => !prev)}
-                        className="p-1.5 rounded-md hover:bg-[#EEF2F7] text-[#64748B] hover:text-[#0F172A] cursor-pointer shrink-0"
+                        className="p-1.5 rounded-md hover:bg-[#242C35] text-[#7D8B99] hover:text-[#F3F6F9] cursor-pointer shrink-0"
                         title="Edit your display name"
                       >
                         <Pencil className="w-3.5 h-3.5" />
@@ -296,7 +296,7 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
                             onFollowCollaborator(user.projectId, user.activeFile);
                             setIsOpen(false);
                           }}
-                          className="px-2 py-1 rounded-md bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] text-[11px] font-semibold cursor-pointer shrink-0"
+                          className="px-2 py-1 rounded-md bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#34D399] text-[11px] font-semibold cursor-pointer shrink-0"
                         >
                           Follow
                         </button>
@@ -310,19 +310,19 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
             {isEditingName && (
               <form
                 onSubmit={handleSaveName}
-                className="p-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] flex items-center gap-2"
+                className="p-2.5 rounded-lg bg-[#10B981]/10 border border-[#10B981]/30 flex items-center gap-2"
               >
                 <input
                   type="text"
                   value={draftName}
                   onChange={(e) => setDraftName(e.target.value)}
                   placeholder="Your display name"
-                  className="flex-1 px-2.5 py-1.5 text-xs bg-white border border-[#DCE3EE] rounded-md text-[#0F172A] outline-none focus:border-[#1D4ED8]"
+                  className="flex-1 px-2.5 py-1.5 text-xs bg-[#0B0E11] border border-[#242C35] rounded-md text-[#F3F6F9] outline-none focus:border-[#10B981]"
                   autoFocus
                 />
                 <button
                   type="submit"
-                  className="px-2.5 py-1.5 rounded-md bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-md bg-[#10B981] hover:bg-[#34D399] text-[#04150E] text-xs font-semibold cursor-pointer"
                 >
                   Save
                 </button>
@@ -330,22 +330,22 @@ export const CollaboratorsBadge: React.FC<CollaboratorsBadgeProps> = ({
             )}
           </div>
 
-          <div className="px-3 py-2.5 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-center justify-between gap-2">
-            <span className="text-[11px] text-[#64748B]">
+          <div className="px-3 py-2.5 bg-[#1A2026] border-t border-[#242C35] flex items-center justify-between gap-2">
+            <span className="text-[11px] text-[#7D8B99]">
               Open another tab to test live sync
             </span>
             <button
               type="button"
               onClick={handleCopyShareLink}
-              className="px-2.5 py-1 rounded-md bg-white hover:bg-[#EEF2F7] border border-[#DCE3EE] text-[#0F172A] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+              className="px-2.5 py-1 rounded-md bg-[#13171C] hover:bg-[#202730] border border-[#242C35] text-[#F3F6F9] text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
             >
               {copiedLink ? (
                 <>
-                  <Check className="w-3 h-3 text-[#15803D]" /> Copied
+                  <Check className="w-3 h-3 text-[#4ADE80]" /> Copied
                 </>
               ) : (
                 <>
-                  <Copy className="w-3 h-3 text-[#1D4ED8]" /> Share Link
+                  <Copy className="w-3 h-3 text-[#34D399]" /> Share Link
                 </>
               )}
             </button>

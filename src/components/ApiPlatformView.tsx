@@ -116,43 +116,43 @@ export const ApiPlatformView: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div className="pb-6 border-b border-[#E2E8F0]">
-        <p className="text-xs font-medium text-[#1D4ED8] mb-1">
+      <div className="pb-6 border-b border-[#242C35]">
+        <p className="text-xs font-medium text-[#34D399] mb-1">
           REST Endpoints · JSON over HTTPS
         </p>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#F3F6F9] tracking-tight">
           Developer API & Integration Platform
         </h1>
-        <p className="text-sm text-[#475569] mt-1">
+        <p className="text-sm text-[#B4C0CC] mt-1">
           Programmatic REST endpoints for static analysis, security auditing, and automated refactoring in CI/CD.
         </p>
       </div>
 
       {/* API Key Box */}
-      <div className="p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-4">
+      <div className="p-6 rounded-2xl bg-[#13171C] border border-[#242C35] space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Key className="w-4 h-4 text-[#1D4ED8]" />
-            <h2 className="font-display text-base font-bold text-[#0F172A]">
+            <Key className="w-4 h-4 text-[#34D399]" />
+            <h2 className="font-display text-base font-bold text-[#F3F6F9]">
               Live API Key
             </h2>
           </div>
           <button
             type="button"
             onClick={handleRegenerateKey}
-            className="text-xs font-medium text-[#1D4ED8] hover:underline cursor-pointer flex items-center gap-1"
+            className="text-xs font-medium text-[#34D399] hover:underline cursor-pointer flex items-center gap-1"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Regenerate Key
           </button>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center gap-3">
-          <div className="w-full flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-[#DCE3EE] font-mono text-xs text-[#0F172A]">
+          <div className="w-full flex-1 flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#0B0E11] border border-[#242C35] font-mono text-xs text-[#F3F6F9]">
             <span>{isKeyVisible ? apiKey : "acr_live_••••••••••••••••••••••••••••"}</span>
             <button
               type="button"
               onClick={() => setIsKeyVisible(!isKeyVisible)}
-              className="text-[#64748B] hover:text-[#0F172A] ml-2 cursor-pointer"
+              className="text-[#7D8B99] hover:text-[#F3F6F9] ml-2 cursor-pointer"
               title={isKeyVisible ? "Hide key" : "Reveal key"}
             >
               {isKeyVisible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -161,14 +161,14 @@ export const ApiPlatformView: React.FC = () => {
           <button
             type="button"
             onClick={handleCopyKey}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#04150E] font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
           >
             {copiedKey ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             {copiedKey ? "Copied" : "Copy Key"}
           </button>
         </div>
-        <p className="text-xs text-[#64748B] font-mono">
-          Header: <span className="text-[#0F172A] font-semibold">Authorization: Bearer {apiKey.substring(0, 12)}...</span>
+        <p className="text-xs text-[#7D8B99] font-mono">
+          Header: <span className="text-[#F3F6F9] font-semibold">Authorization: Bearer {apiKey.substring(0, 12)}...</span>
         </p>
       </div>
 
@@ -185,30 +185,30 @@ export const ApiPlatformView: React.FC = () => {
               }}
               className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                 activeEndpoint === ep.id
-                  ? "bg-[#EFF6FF] border-[#1D4ED8]"
-                  : "bg-white border-[#E2E8F0] hover:border-[#94A3B8]"
+                  ? "bg-[#10B981]/12 border-[#10B981]"
+                  : "bg-[#13171C] border-[#242C35] hover:border-[#313B47]"
               }`}
             >
               <div className="flex items-center gap-2 font-mono text-xs font-bold mb-1">
-                <span className="text-[#1D4ED8]">{ep.method}</span>
-                <span className="text-[#0F172A]">{ep.path}</span>
+                <span className="text-[#34D399]">{ep.method}</span>
+                <span className="text-[#F3F6F9]">{ep.path}</span>
               </div>
-              <p className="text-xs text-[#475569]">{ep.description}</p>
+              <p className="text-xs text-[#B4C0CC]">{ep.description}</p>
             </button>
           ))}
         </div>
 
-        <div className="lg:col-span-8 p-6 rounded-2xl bg-white border border-[#E2E8F0] space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#EEF2F7]">
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#0F172A]">
-              <Terminal className="w-4 h-4 text-[#1D4ED8]" />
+        <div className="lg:col-span-8 p-6 rounded-2xl bg-[#13171C] border border-[#242C35] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#1E252D]">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#F3F6F9]">
+              <Terminal className="w-4 h-4 text-[#34D399]" />
               <span>Interactive Request Sandbox</span>
             </div>
             <button
               type="button"
               onClick={executeApiCall}
               disabled={isLoadingApi}
-              className="px-4 py-1.5 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-4 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#04150E] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               {isLoadingApi ? "Executing..." : "Send Request"}
@@ -216,25 +216,25 @@ export const ApiPlatformView: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-medium text-[#475569] block mb-1.5">
+            <label className="text-xs font-medium text-[#B4C0CC] block mb-1.5">
               JSON Request Body
             </label>
             <textarea
               rows={6}
               value={customPayload}
               onChange={(e) => setCustomPayload(e.target.value)}
-              className="w-full p-3.5 rounded-xl bg-[#F8FAFC] border border-[#DCE3EE] font-mono text-xs text-[#0F172A] outline-none focus:border-[#1D4ED8] focus:bg-white"
+              className="w-full p-3.5 rounded-xl bg-[#0B0E11] border border-[#242C35] font-mono text-xs text-[#F3F6F9] outline-none focus:border-[#10B981]"
             />
           </div>
 
           <div>
-            <div className="flex items-center justify-between text-xs text-[#475569] mb-1.5">
+            <div className="flex items-center justify-between text-xs text-[#B4C0CC] mb-1.5">
               <span className="font-medium">Response Payload (JSON)</span>
               {apiResponse && (
-                <span className="text-[#15803D] font-mono font-semibold">200 OK</span>
+                <span className="text-[#4ADE80] font-mono font-semibold">200 OK</span>
               )}
             </div>
-            <pre className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-xs text-[#334155] max-h-72 overflow-y-auto leading-relaxed">
+            <pre className="p-4 rounded-xl bg-[#0B0E11] border border-[#242C35] font-mono text-xs text-[#D6DFE8] max-h-72 overflow-y-auto leading-relaxed">
               {apiResponse || "Click 'Send Request' to execute this live API call against the server."}
             </pre>
           </div>

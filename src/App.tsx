@@ -163,7 +163,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F8FB] text-[#0F172A] flex flex-col font-sans selection:bg-[#DBEAFE] selection:text-[#1E3A8A]">
+    <div className="min-h-screen bg-[#0B0E11] text-[#F3F6F9] flex flex-col font-sans selection:bg-[#10B981]/30 selection:text-[#ECFDF5]">
       {/* Global Navigation Bar */}
       <Navbar
         currentView={currentView}
